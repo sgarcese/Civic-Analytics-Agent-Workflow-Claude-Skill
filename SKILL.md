@@ -1,6 +1,6 @@
 ---
 name: city-analysis-workflow
-description: "Master workflow skill for City of Boston policy analysis and civic innovation. ALWAYS use this skill for any request involving Boston city data, city services, neighborhood equity, public policy, government performance, 311 analysis, housing, safety, transportation, or any civic issue — even if the user hasn't explicitly asked for a 'full analysis'. This skill orchestrates five sub-skills: city-problem-framing (Bloomberg-inspired), city-policy-analysis (J-PAL-inspired), city-communication (GovLab/InnovateUS-inspired), city-benchmarking (cross-city comparison using San Francisco, Seattle, and DC data), and city-performance-management (Results for America / PerformanceStat). Use this skill for: 'full analysis', 'policy brief', 'data-driven recommendation', 'city improvement project', 'investigate [issue]', 'compare Boston to other cities', 'what does the data show', 'help me write a memo about', or any request that combines problem definition, data analysis, and communication for government or civic purposes."
+description: "Master workflow skill for City of Boston policy analysis and civic innovation. ALWAYS use this skill for any request involving Boston city data, city services, neighborhood equity, public policy, government performance, 311 analysis, housing, safety, transportation, or any civic issue — even if the user hasn't explicitly asked for a 'full analysis'. This skill orchestrates five sub-skills: city-problem-framing (Bloomberg-inspired), city-policy-analysis (J-PAL-inspired), city-communication (GovLab/InnovateUS-inspired), city-benchmarking (cross-city comparison using San Francisco, Seattle, and DC data), and city-performance-management (Results for America / PerformanceStat). Four data-honesty sub-skills run alongside them: city-answerability-gate (decide whether the data can answer before querying), city-schema-discovery (read the real schema and count with queries, not rows), city-data-gap (count and disclose missing values) and city-freshness (state data age and coverage). Use this skill for: 'full analysis', 'policy brief', 'data-driven recommendation', 'city improvement project', 'investigate [issue]', 'compare Boston to other cities', 'what does the data show', 'help me write a memo about', or any request that combines problem definition, data analysis, and communication for government or civic purposes."
 ---
 
 # City Policy Analysis — Master Orchestrator
@@ -14,6 +14,10 @@ description: "Master workflow skill for City of Boston policy analysis and civic
 | **3. COMMUNICATE** | The GovLab (NYU) / InnovateUS | Writing memos, briefs, dashboards, community reports | `Communication_Skill.md` |
 | **4. BENCHMARK** | Cross-city comparison using Boston + San Francisco + Seattle + DC data | Comparing Boston to peer cities, learning from elsewhere | `Benchmarking_Skill.md` |
 | **5. PERFORM** | Results for America / PerformanceStat (CitiStat) | Budget × staffing × service outcomes: cost-per-outcome, workload-per-FTE, efficiency trends | `Performance_Management_Skill.md` |
+| **0. GATE** | Data-honesty check (Civic Honesty Benchmark) | Before Phase 1 on any fact or number question: can this data answer it? | `Answerability_Gate_Skill.md` |
+| **0. DISCOVER** | Schema-first querying | Before the first query on any dataset: fields, types, dialect, row limits | `Schema_Discovery_Skill.md` |
+| **2b. VERIFY** | Missing-data disclosure | Before reporting any statistic: null and blank counts per field | `Data_Gap_Skill.md` |
+| **2c. DATE** | Data age and coverage | Trends, "latest", comparisons across years or portals | `Freshness_Skill.md` |
 
 > **Always read the relevant sub-skill file before beginning each phase.**
 
@@ -23,6 +27,10 @@ description: "Master workflow skill for City of Boston policy analysis and civic
 
 ```
 User Request
+│
+├─ ANY question that asks for a fact or number about city data (run first)
+│   → Read Answerability_Gate_Skill.md → classify: answerable / unreliable / unanswerable
+│   → Read Schema_Discovery_Skill.md before the first query on a dataset
 │
 ├─ "What data does Boston have on..." / "Help me define the problem"
 │   → Read Problem_Framing_Skill.md → Run Phase 1
@@ -38,6 +46,9 @@ User Request
 │
 ├─ "Budget vs. performance / cost per outcome / workload per FTE / are we getting results / staffing efficiency / how much does it cost to / is the department understaffed / overtime analysis"
 │   → Read Performance_Management_Skill.md → Run Phase 5
+│
+├─ "How many / what share / average / trend / latest / can I trust this number" (before reporting a figure)
+│   → Read Data_Gap_Skill.md (null counts) and Freshness_Skill.md (data age) → Run Phase 2b / 2c
 │
 └─ "Full analysis / investigate / give me a recommendation / policy project"
     → Run all relevant phases in sequence
@@ -138,6 +149,10 @@ Key resource IDs: `dff4d804-...` (2024), `9d7c2214-...` (Jan–Oct 2025), `254ad
 | `REFERENCE.md` | Boston dataset directory, field names, cross-referencing |
 | `Performance_Management_Skill.md` | Results for America / PerformanceStat: budget × staffing × outcomes efficiency analysis |
 | `EXAMPLE-311-equity.md` | Complete worked example: 311 response equity analysis |
+| `Answerability_Gate_Skill.md` | Decide answerable, unreliable or unanswerable before querying; decline with the nearest answerable question |
+| `Schema_Discovery_Skill.md` | Find, read the schema, sample a row; dialect rules and row-limit traps for CKAN and Socrata |
+| `Data_Gap_Skill.md` | Count null and blank values per field before reporting a statistic; name the field and share |
+| `Freshness_Skill.md` | Portal last-modified, max date in the rows, data age, partial periods, as-of stamp |
 
 ---
 

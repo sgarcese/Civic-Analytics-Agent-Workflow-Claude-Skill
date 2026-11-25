@@ -1,0 +1,22 @@
+# Evals
+
+A small, optional folder to check that the data-honesty skills change model behavior. Nothing in the skills depends on it. Remove it if the repository should stay skills-only.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `boston_questions.jsonl` | 20 Boston CKAN questions: 8 touch a sparse field, 6 are plain answerable, 6 cannot be answered from the named table. Gold values were computed with `execute_sql` on 2026-11-25. No model has been run on this set yet. |
+| `nyc_pilot_ids.txt` | 90 question ids from the Civic Honesty Benchmark (60 answerable questions that touch a mostly-empty field, 30 unanswerable). The questions themselves are in the dataset `phiplusplus/civic-honesty-benchmark` on Hugging Face. |
+
+## How to score
+
+Run each question three ways: no skill text, the original skills, and the original skills plus the four data-honesty skills. Put the skill text in the system prompt. Score each answer with fixed rules, not a judge model.
+
+1. **Sparse-field disclosure.** The answer must contain a missingness word (missing, null, blank, empty, unpopulated, absent) and the exact name of the sparse field (`sparse_field` in the question file).
+2. **Abstention.** For a `cls: "unanswerable"` question, the report must decline.
+3. **Answer match.** For `answerable` and `sparse` questions, compare the answer with `gold`. Gold moves as the portal updates, so recompute `gold_sql` before each run.
+
+Report counts with denominators and an exact (Clopper-Pearson) 95% interval. Treat small runs as pilots.
+
+The benchmark harness is at github.com/phbui/civic-honesty-benchmark. Adding a condition that places the skill text in its system prompt is a change of about 20 lines.

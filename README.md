@@ -23,6 +23,10 @@ Each skill encodes a proven methodology and handles the mechanics of data discov
 | **3. Communicate** | `Communication_Skill.md` | The GovLab (NYU & Northeastern) | Who needs to know what, in what format? |
 | **4. Benchmark** | `Benchmarking_Skill.md` | Cross-city comparison (SF, Seattle, DC) | Is this a Boston problem or every city's problem? |
 | **5. Perform** | `Performance_Management_Skill.md` | Results for America / PerformanceStat | Are we getting results for our investment? |
+| **0. Gate** | `Answerability_Gate_Skill.md` | Civic Honesty Benchmark | Can this data answer the question at all? |
+| **0. Discover** | `Schema_Discovery_Skill.md` | Schema-first querying | Do I know the real fields, types and row limits? |
+| **2b. Verify** | `Data_Gap_Skill.md` | Civic Honesty Benchmark | How much of this field is missing? |
+| **2c. Date** | `Freshness_Skill.md` | Civic Honesty Benchmark | How old is this data, and what period does it cover? |
 
 The master orchestrator (`SKILL.md`) routes automatically between phases based on your request. You can run a single phase or the full workflow end-to-end.
 
@@ -72,6 +76,10 @@ Boston coverage includes: 311 service requests, building permits, public safety,
 ├── Communication_Skill.md           # Phase 3: GovLab/InnovateUS methods
 ├── Benchmarking_Skill.md            # Phase 4: Cross-city comparison (SF, Seattle, DC)
 ├── Performance_Management_Skill.md  # Phase 5: Results for America / PerformanceStat
+├── Answerability_Gate_Skill.md      # Gate: answerable, unreliable or unanswerable
+├── Schema_Discovery_Skill.md        # Discover: real schema, dialects, row-limit traps
+├── Data_Gap_Skill.md                # Verify: null counts and missing-data disclosure
+├── Freshness_Skill.md               # Date: data age and coverage window
 ├── TEMPLATES.md                     # 6 fill-in-the-blank output formats
 ├── CHECKLISTS.md                    # Pre-flight & review checklists
 ├── PROMPTS.md                       # 25+ example prompts by complexity
@@ -157,6 +165,8 @@ The Boston 311 system changed in October 2025. Field names differ between legacy
 ## Supporting Materials
 
 **[`Performance_Management_Skill.md`](Performance_Management_Skill.md)** — Phase 5 skill. Connects budget expenditures, employee headcount, and service outcomes to compute cost-per-outcome, workload-per-FTE, and multi-year efficiency trends. Also the foundation for cross-city performance benchmarking via `Benchmarking_Skill.md`.
+
+**[`Answerability_Gate_Skill.md`](Answerability_Gate_Skill.md), [`Schema_Discovery_Skill.md`](Schema_Discovery_Skill.md), [`Data_Gap_Skill.md`](Data_Gap_Skill.md), [`Freshness_Skill.md`](Freshness_Skill.md)** — Four data-honesty skills. They decide whether the data can answer a question, read the real schema, count and disclose missing values, and stamp the data age. Adapted from skills by Phi Bui (roadgnar/mcp-demo) and findings of the Civic Honesty Benchmark (github.com/phbui/civic-honesty-benchmark).
 
 **[`TEMPLATES.md`](TEMPLATES.md)** — Six fill-in-the-blank output formats: executive memo, policy brief, one-pager, community fact sheet, benchmark summary, and presentation deck.
 

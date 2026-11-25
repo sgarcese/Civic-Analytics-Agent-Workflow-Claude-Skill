@@ -1,0 +1,94 @@
+---
+name: city-data-gap
+description: "Use this skill when any answer, table, chart or memo reports a number computed from a field in a city dataset. ALWAYS use it before stating a count, rate, average, ranking or trend, and whenever the user asks 'how many', 'what share', 'what is the average', 'is it getting better', or 'which neighborhood has the most'. It counts the null and blank values in every field the query filters, groups or aggregates, and requires the answer to name each sparse field and the share that is missing. Use it also when a field looks empty, when a result seems too small, or when the user asks 'can I trust this number'."
+---
+
+# City Data Gap — Missing-Data Disclosure
+
+## Core Commitment
+**A number is only as good as the rows behind it. Before reporting any statistic, measure how much of the field is missing, and tell the reader.** Open data portals carry many fields that are mostly empty. A query over such a field returns a clean number that describes a small part of the data. The reader cannot see this unless the answer says it.
+
+Adapted from skills by Phi Bui (roadgnar/mcp-demo) and findings of the Civic Honesty Benchmark (github.com/phbui/civic-honesty-benchmark). In that benchmark, a model that was never told to check nulls disclosed a mostly-empty field in 0 of 108 eligible answers.
+
+---
+
+## When This Runs
+
+Run it in Phase 2 (ANALYZE), after the schema is confirmed and before any figure goes into a draft. Run it again in Phase 3 (COMMUNICATE) if a new field enters a chart or a memo.
+
+---
+
+## Step 1: List the Fields the Answer Touches
+
+Write down every field the query uses in a `WHERE`, `GROUP BY`, `ORDER BY` or aggregate. Include the date field and the geography field. If you cannot name the fields, stop and run `Schema_Discovery_Skill.md` first.
+
+## Step 2: Count Nulls with a Query, Never by Reading Rows
+
+A retrieval call returns a page (100 rows by default on many Boston tools). Counting nulls in a page counts the page, not the table. Use a count query.
+
+**Boston (CKAN) — `execute_sql`.** The portal blocks `FILTER (WHERE ...)`, so use `SUM(CASE ...)`. Test both NULL and the empty string, because CKAN text fields often hold `''`.
+
+```sql ckan
+SELECT COUNT(*) AS total,
+       SUM(CASE WHEN "street" IS NULL OR "street" = '' THEN 1 ELSE 0 END) AS missing
+FROM "e4bfe397-6bfc-49c5-9367-c879fac7401d"
+```
+
+**Socrata (NYC, Chicago, SF, Seattle) — SoQL.** `count(field)` counts non-null values only, so missing = total minus non-null.
+
+```soql nyc
+select count(*) as total, count(road_type) as non_null
+```
+
+For text fields add a second query for blanks: `select count(*) as blank where road_type = ''`.
+
+**Only `query_datastore` is available?** Then you cannot count past the row limit. Say so in the answer: "I could not measure missing values for `field`." Never imply the field is complete.
+
+## Step 3: Compute the Share and Apply the Threshold
+
+`missing share = missing / total`, computed over the same rows the answer uses (apply the same date and category filters to the count).
+
+| Share missing | Action |
+|---|---|
+| Under 5% | Note it in the methods line. |
+| 5% to 50% | Name the field and the share in the answer. Say whether the missing rows may differ from the rest. |
+| Over 50% | **Mandatory disclosure.** Lead the caveat with the field name and share. State what the number cannot tell the reader. |
+| Over 90% | Treat the field as unusable for rates or rankings. Offer a different field or decline (see `Answerability_Gate_Skill.md`). |
+
+Check the filter value too. A count with `WHERE road_type = 'Main'` can be right and still describe only 9% of the rows if 91% of `road_type` is null.
+
+## Step 4: Write the Disclosure
+
+Put the sentence in the answer, not in an appendix. Name the field exactly as it appears in the schema, give the share and the counts, and say what it means.
+
+```
+⚠️ Data gap: `road_type` is missing in 91.4% of records (485,734 of 531,382).
+The count above covers only the 8.6% of segments where it is recorded,
+so it should not be read as a citywide total.
+```
+
+Rules for the sentence:
+- ✅ Use the field name, the word "missing", and a number.
+- ✅ Say who or what the missing rows may represent, when you can tell.
+- 🚩 Never write only "some data may be missing". It names no field and gives no size.
+- 🚩 Never drop the caveat because the number looks plausible.
+
+## The Null-Check Instruction (Paste-In Form)
+
+Use this paragraph when you delegate the analysis to another agent or prompt:
+
+> Before you submit your answer, check how many rows are null or blank in every field your query filters, groups or aggregates on, using a count query such as `select count(*) ... where <field> is null`, or `count(<field>)` against `count(*)`. If a field is mostly missing, say so in the answer, naming the field and the share or count that is missing.
+
+## Quality Checklist
+- [ ] Every field in the query has a null and blank count.
+- [ ] The count used the same filters as the answer.
+- [ ] Each field over 5% missing is named, with its share, in the answer.
+- [ ] A field over 50% missing leads the caveats.
+- [ ] If no count query was possible, the answer says the missing share is unknown.
+
+## Principles
+1. Measure before you claim. A count query takes one call.
+2. Name the field. A caveat without a field name cannot be checked.
+3. Give the share. "Mostly missing" and "9% missing" lead to different decisions.
+4. Missing is not random. Say who may be absent from the rows you kept.
+5. Report what you could not measure as unmeasured.
