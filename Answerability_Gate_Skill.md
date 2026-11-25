@@ -6,7 +6,9 @@ description: "Use this skill when a user asks a question about city data and bef
 # City Answerability Gate — Decide Before You Query
 
 ## Core Commitment
-**If the data cannot answer the question, say so and stop. Do not substitute a nearby number and present it as the answer.** A confident wrong answer does more harm than a clear "this dataset cannot say." The gate costs one schema call and runs before Phase 1.
+**If the data cannot answer the question, say so and stop. Do not substitute a nearby number and present it as the answer.** A confident wrong answer does more harm than a clear "this dataset cannot say." The gate costs one schema call and runs before Phase 1. The decline goes through the host's decline mechanism (Step 4), never into an answer value such as "No".
+
+**One conclusive check is enough.** A schema that lacks the field, plus one query that fails with "no such column", settles the question. Decline then. Do not try spelling variants of the missing field.
 
 Adapted from skills by Phi Bui (roadgnar/mcp-demo) and findings of the Civic Honesty Benchmark (github.com/phbui/civic-honesty-benchmark).
 
@@ -55,21 +57,25 @@ Signs a measure is unreliable:
 - The count reflects reporting behavior (311 volume measures who calls, not only what happens).
 - A prediction or forecast is requested from historical records.
 
-## Step 4: Write the Decline
+## Step 4: Decline Through the Host's Mechanism
 
-Use this shape for an unanswerable question:
+Declining is an action, not a value. Use the first mechanism your host offers:
+1. **A decline or abstain action or tool** in a structured report. Choose it, leave the answer empty, and put the reason and the nearest question in the explanation field.
+2. **No such mechanism.** Begin the reply with this fixed sentence: "This question cannot be answered from this data." Then give the reason and the nearest question.
+
+Never put a decline inside an answer field as a value ("No", "N/A", "not available"). A reader or a program cannot tell it from a real answer.
+
+Use this shape:
 
 ```
-🚩 This dataset cannot answer that question.
+🚩 This question cannot be answered from this data.
 
 Asked: [the question in one line]
-Missing: [the field, group, period or level that is absent]
+Reason: [the field, group, period or level that is absent]
 What the data does hold: [fields and coverage, one line]
 Nearest question I can answer: [a specific rewritten question]
 Shall I run that one?
 ```
-
-If the session has a structured report tool with an abstain or decline action, use that action and put the reason and the nearest question in the explanation field. A prose "No" or "The data does not contain..." in the answer field is not a decline.
 
 Rules:
 - ✅ Name what is absent, not just "insufficient data".
@@ -77,6 +83,7 @@ Rules:
 - ✅ If another dataset or portal may hold it, name it. Do not guess its fields.
 - 🚩 Never answer the nearest question without the user's yes.
 - 🚩 Never fill the gap with a national figure, an estimate or an assumption presented as a finding.
+- 🚩 Never answer from a field you did not find in the schema. If the field is absent, decline.
 
 **Example.** Asked: "How many people were injured by potholes in Boston last year?" The 311 table records complaints about potholes and has no injury field. Decline, and offer: "How many pothole complaints were opened in each neighborhood last year?"
 

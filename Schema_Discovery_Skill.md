@@ -28,6 +28,8 @@ On a server that exposes `execute_sql` or `aggregate_data`, use it for counts an
 
 **Pick the right resource.** One Boston dataset often has several resources (a year, a legacy system, a new system). Compare the date range of each (see `Freshness_Skill.md`). The Boston 311 split in October 2025 changes field names, as the cheat sheet in `SKILL.md` shows.
 
+**Keep a call budget.** Hosts cap the turns an agent may take. A typical sound sequence is: read the schema, sample one row, run the answer query, run the null counts, then submit. If a field has failed once against both the schema and a query, stop probing it. Submit an answer or a decline before the cap, because a run that ends without a report gives the reader nothing.
+
 ## Quirks to Record at Step 5
 
 | Check | What goes wrong | Do this |
@@ -65,11 +67,11 @@ WHERE service_name ILIKE '%pothole%'
 ```
 
 ```soql nyc
-select road_type, count(*) as n group by road_type
+select grade, count(*) as n group by grade
 ```
 
 ```soql nyc
-select date_extract_y(inspection) as y, count(*) as n group by y order by y desc limit 3
+select date_extract_y(inspection_date) as y, count(*) as n group by y order by y desc limit 3
 ```
 
 ## Row-Limit Traps

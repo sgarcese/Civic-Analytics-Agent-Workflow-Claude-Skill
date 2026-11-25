@@ -35,10 +35,12 @@ FROM "254adca6-64ab-4c5c-9fc0-a6da622be185"
 ```
 
 ```soql nyc
-select max(inspection) as last_inspection, min(inspection) as first_inspection
+select max(inspection_date) as last_date, min(inspection_date) as first_date
 ```
 
 For a text date, `left(col, 10)` in the `SELECT` list works. For a date stored as text in any other format, sample a row first (`Schema_Discovery_Skill.md`).
+
+**Watch for placeholder dates.** A minimum date far before the program began (for example 1900-01-01) is a placeholder for "no date", not a real record. Report the first real date, and say how many rows carry the placeholder.
 
 ## Step 3: Compute the Data Age
 

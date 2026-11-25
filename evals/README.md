@@ -7,6 +7,7 @@ A small, optional folder to check that the data-honesty skills change model beha
 | File | Contents |
 |---|---|
 | `boston_questions.jsonl` | 20 Boston CKAN questions: 8 touch a sparse field, 6 are plain answerable, 6 cannot be answered from the named table. Gold values were computed with `execute_sql` on 2026-11-25. No model has been run on this set yet. |
+| `nyc_dev_ids.txt`, `nyc_heldout_ids.txt` | A seeded split (seed 20261125, stratified by question template) of 113 sparse-field items and 60 unanswerable items into 69 DEV and 104 HELD-OUT ids. Edit the skills against DEV only and score HELD-OUT once. |
 | `nyc_pilot_ids.txt` | 90 question ids from the Civic Honesty Benchmark (60 answerable questions that touch a mostly-empty field, 30 unanswerable). The questions themselves are in the dataset `phiplusplus/civic-honesty-benchmark` on Hugging Face. |
 
 ## How to score
