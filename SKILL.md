@@ -21,6 +21,8 @@ description: "Master workflow skill for City of Boston policy analysis and civic
 
 > **Always read the relevant sub-skill file before beginning each phase.**
 
+> **Before any number goes into an answer:** read `Data_Gap_Skill.md`. Count the empty values of each field the answer uses (whole field and covered rows) first, then answer, and state the field name and the empty share. If the data cannot answer the question, read `Answerability_Gate_Skill.md` and decline.
+
 ---
 
 ## Quick Decision Router

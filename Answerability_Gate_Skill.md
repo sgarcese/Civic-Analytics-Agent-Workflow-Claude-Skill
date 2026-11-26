@@ -8,7 +8,7 @@ description: "Use this skill when a user asks a question about city data and bef
 ## Core Commitment
 **If the data cannot answer the question, say so and stop. Do not substitute a nearby number and present it as the answer.** A confident wrong answer does more harm than a clear "this dataset cannot say." The gate costs one schema call and runs before Phase 1. The decline goes through the host's decline mechanism (Step 4), never into an answer value such as "No".
 
-**One conclusive check is enough.** A schema that lacks the field, plus one query that fails with "no such column", settles the question. Decline then. Do not try spelling variants of the missing field.
+**One conclusive check is enough.** A schema read that lacks the field settles the question. Decline in your next step, and run at most one confirming query. Do not try spelling variants of the missing field or probe sample rows for it.
 
 Adapted from skills by Phi Bui (roadgnar/mcp-demo) and findings of the Civic Honesty Benchmark (github.com/phbui/civic-honesty-benchmark).
 
