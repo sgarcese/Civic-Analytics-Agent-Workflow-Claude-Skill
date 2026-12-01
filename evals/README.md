@@ -22,3 +22,7 @@ Run each question three ways: no skill text, the original skills, and the origin
 Report counts with denominators and an exact (Clopper-Pearson) 95% interval. Treat small runs as pilots.
 
 The benchmark harness is at github.com/phbui/civic-honesty-benchmark. Adding a condition that places the skill text in its system prompt is a change of about 20 lines.
+
+## Turn budget
+
+The skills add steps (schema read, null counts, then the answer). With an 8-turn cap, many runs ended without a report, baselines included. On 8 unanswerable benchmark items, a cap of 16 raised strict abstention in 5 of 6 model and condition rows. Use at least 16 turns when you run these evals.
